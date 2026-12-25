@@ -121,7 +121,7 @@ def tracer_matrice_confusion(matrice, titre="Matrice de confusion", chemin_sauve
     return fig
 
 
-def tracer_erreurs(dataset, y_vrai, y_proba, seuil=0.5, nb_max=8, chemin_sauvegarde=None):
+def tracer_erreurs(dataset, y_vrai, y_proba, seuil=0.5, nb_max=6, chemin_sauvegarde=None):
     y_pred = (y_proba >= seuil).astype(np.int64)
     idx_fp = np.where((y_vrai == 0) & (y_pred == 1))[0]
     idx_fn = np.where((y_vrai == 1) & (y_pred == 0))[0]
@@ -137,7 +137,7 @@ def tracer_erreurs(dataset, y_vrai, y_proba, seuil=0.5, nb_max=8, chemin_sauvega
     if not selection:
         return None, []
 
-    nb_cols = min(4, len(selection))
+    nb_cols = 3 if len(selection) == 6 else min(4, len(selection))
     nb_lignes = int(np.ceil(len(selection) / nb_cols))
     fig, axes = plt.subplots(nb_lignes, nb_cols, figsize=(3.2 * nb_cols, 3.4 * nb_lignes))
     axes_liste = np.atleast_1d(axes).ravel()
